@@ -53,6 +53,20 @@ Instalar las librerias requeridas para el projecto
 pip install -r requirements.txt
 ```
 
+# -> creacion de servidor web "web-server"
+instalar libreria fastapi y uvicorn para servicio web
+```
+pip install fastapi
+pip install "uvicorn[standard]"
+```
+Creacion del entorno web
+```
+uvicorn main:app --reload
+```
+al finalizar de la ejecucion mostrara un servicio web que podra ser visible cargando la siguiente URL
+http://127.0.0.1:8000
+http://localhost:8000/
+
 # -> Configuracion de cuenta
 ```
 git config --global user.name "JAMO187"

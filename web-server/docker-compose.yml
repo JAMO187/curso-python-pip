@@ -1,0 +1,10 @@
+services:
+  web-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+# Para enlasar el sistema de archivos local con el entorno Docker
+    volumes:
+      - .:/app
+    ports:
+      - '80:80'

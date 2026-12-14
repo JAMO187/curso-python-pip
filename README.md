@@ -19,7 +19,7 @@ python3 main.py
 ```
 git status
 git add *
-git add README.md
+git add ../README.md
 git commit -m "add files"
 git push origin main
 ```
@@ -66,6 +66,43 @@ uvicorn main:app --reload
 al finalizar de la ejecucion mostrara un servicio web que podra ser visible cargando la siguiente URL
 http://127.0.0.1:8000
 http://localhost:8000/
+
+# -> Docker
+Se instalao WSL y Docker
+
+Crear los archivos docker-compose.yml y Dockerfile
+para instalar y crear nuestro Docker
+
+```
+docker-compose build
+```
+[+] up 3/3
+ ✔ Image app-app-csv       Built                                                                                                                  143.4s
+ ✔ Network app_default     Created                                                                                                                  0.0s
+ ✔ Container app-app-csv-1 Started                                                                                                                  0.7s
+Despues de creado el Docker se procede con iniciarlo
+```
+docker-compose up -d
+```
+[+] up 1/1
+ ✔ Container app-app-csv-1 Running                                                                                                                  0.0s
+para ver el estado del Docker
+```
+docker-compose ps
+```
+NAME            IMAGE         COMMAND                  SERVICE   CREATED         STATUS         PORTS
+app-app-csv-1   app-app-csv   "/bin/sh -c 'bash -c…"   app-csv   2 minutes ago   Up 2 minutes
+
+Como acceder a nuestro contenedopr despues de creado
+```
+docker-compose exec app-csv bash
+```
+Para salir del conenedor ejecutar 
+```
+exit
+docker-compose down
+```
+Para enlasar el sistema de archivos local con el entorno Docker
 
 # -> Configuracion de cuenta
 ```
